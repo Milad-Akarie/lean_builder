@@ -1,3 +1,8 @@
+## 1.2.3
+- Chore: Raise minimum `analyzer` to 14.0.0 (`>=14.0.0 <15.0.0`) and set `_fe_analyzer_shared` to `>=104.0.0 <112.0.0`, matching what analyzer 14.x requires. Verified against both the lowest and latest resolvable versions.
+- Chore: Update dependencies, including `analyzer` 14.7.0, `_fe_analyzer_shared` 111.0.0, `dart_style` 3.1.14, `glob` 2.2.0, `frontend_server_client` 4.2.0 and `hotreloader` 4.5.0.
+- Fix: Track the automatic rebuild retry with an internal parameter instead of a `--rebuild-retry` argument, which was forwarded to the build scripts and rejected as an unknown option.
+
 ## 1.2.2
 - Feat: Add automatic recovery mechanism in `lean_builder.dart` to rebuild pre-build script and retry when isolate spawning fails.
 - Fix: Update extension type handling to use `namePart` instead of `primaryConstructor` for compatibility with latest analyzer.

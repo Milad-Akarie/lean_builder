@@ -7,7 +7,9 @@ import 'package:lean_builder/src/logger.dart';
 import 'package:lean_builder/src/runner/command/utils.dart';
 import 'package:path/path.dart' as p;
 
-void main(List<String> args) async {
+void main(List<String> args) => _run(args);
+
+Future<void> _run(List<String> args, {bool isRetry = false}) async {
   final bool isCleanMode = args.contains('clean');
 
   if (isCleanMode) {
@@ -44,8 +46,8 @@ void main(List<String> args) async {
       exit(exitCode);
     }
   } on IsolateSpawnException catch (_) {
-    // Check if we've already retried once to prevent infinite recursion
-    if (args.contains('--rebuild-retry')) {
+    // Only retry once to prevent infinite recursion
+    if (isRetry) {
       Logger.error('Failed to spawn isolate after rebuild. Please try running `dart run lean_builder clean` manually.');
       exit(1);
     }
@@ -54,8 +56,7 @@ void main(List<String> args) async {
     );
     final didClean = (await _clean()) == 0;
     if (didClean) {
-      // Add flag to prevent infinite recursion
-      return main([...args, '--rebuild-retry']);
+      return _run(args, isRetry: true);
     } else {
       Logger.error('Failed to clean build artifacts. Please try running `dart run lean_builder clean` manually.');
       exit(1);
